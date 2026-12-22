@@ -83,6 +83,22 @@ ecm_add_test(
 )
 
 ecm_add_test(
+  listener_topics_test.cpp
+  ${import_SRCS}
+  ${CMAKE_SOURCE_DIR}/import/shellfeaturecontroller.cpp
+
+  TEST_NAME listener_topics_test
+
+  LINK_LIBRARIES
+    Qt6::Test
+    Qt6::Qml
+    Qt6::Quick
+    Qt6::Network
+    Qt6::WebSockets
+    Qt6::Multimedia
+)
+
+ecm_add_test(
   qml_framework_components_test.cpp
 
   TEST_NAME qml_framework_components_test
