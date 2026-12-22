@@ -89,11 +89,20 @@ void MessageRoutingTest::testEnumConversion_data()
     QTest::newRow("wakeword")
         << "recognizer_loop:wakeword"
         << GuiBusMessages::GUIBusMessageType::RECOGNIZER_WAKEWORD;
+    QTest::newRow("wakeword_spec")
+        << "ovos.listener.wakeword"
+        << GuiBusMessages::GUIBusMessageType::RECOGNIZER_WAKEWORD;
     QTest::newRow("record_begin")
         << "recognizer_loop:record_begin"
         << GuiBusMessages::GUIBusMessageType::RECOGNIZER_RECORD_BEGIN;
+    QTest::newRow("record_begin_spec")
+        << "ovos.listener.record.started"
+        << GuiBusMessages::GUIBusMessageType::RECOGNIZER_RECORD_BEGIN;
     QTest::newRow("record_end")
         << "recognizer_loop:record_end"
+        << GuiBusMessages::GUIBusMessageType::RECOGNIZER_RECORD_END;
+    QTest::newRow("record_end_spec")
+        << "ovos.listener.record.ended"
         << GuiBusMessages::GUIBusMessageType::RECOGNIZER_RECORD_END;
     QTest::newRow("speech_recognition_unknown")
         << "mycroft.speech.recognition.unknown"

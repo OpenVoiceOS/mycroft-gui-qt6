@@ -89,9 +89,6 @@ void ListenerTopicsTest::testListeningState()
 
     QSignalSpy listeningSpy(m_controller, &MycroftController::isListeningChanged);
     sendAndWait(topics);
-    QEXPECT_FAIL("wakeword_spec", "mycroft-gui-qt6#9", Abort);
-    QEXPECT_FAIL("record_begin_spec", "mycroft-gui-qt6#9", Abort);
-    QEXPECT_FAIL("record_end_spec", "mycroft-gui-qt6#9", Abort);
     QCOMPARE(m_controller->isListening(), listening);
     QVERIFY(!listeningSpy.isEmpty());
 }

@@ -255,17 +255,22 @@ void MycroftController::onMainSocketMessageReceived(const QString &message)
         emit isSpeakingChanged();
         return;
     }
-    if (type == QLatin1String("recognizer_loop:wakeword")) {
+    // Each listener event has a recognizer_loop:* name and an OVOS-AUDIO-IN-1 name.
+    // Both can arrive for one event.
+    if (type == QLatin1String("recognizer_loop:wakeword")
+            || type == QLatin1String("ovos.listener.wakeword")) {
         m_isListening = true;
         emit isListeningChanged();
         return;
     }
-    if (type == QLatin1String("recognizer_loop:record_begin") && !m_isListening) {
+    if ((type == QLatin1String("recognizer_loop:record_begin")
+            || type == QLatin1String("ovos.listener.record.started")) && !m_isListening) {
         m_isListening = true;
         emit isListeningChanged();
         return;
     }
-    if (type == QLatin1String("recognizer_loop:record_end")) {
+    if (type == QLatin1String("recognizer_loop:record_end")
+            || type == QLatin1String("ovos.listener.record.ended")) {
         m_isListening = false;
         emit isListeningChanged();
         return;
