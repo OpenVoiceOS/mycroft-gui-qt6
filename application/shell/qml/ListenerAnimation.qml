@@ -20,12 +20,14 @@ Rectangle {
         onIntentRecevied: {
             switch(type){
             case "recognizer_loop:wakeword":
+            case "ovos.listener.wakeword":
                 rootAnimator.visible = true;
                 break
             case "mycroft.mic.listen":
                 rootAnimator.visible = true;
                 break
             case "recognizer_loop:record_end":
+            case "ovos.listener.record.ended":
                 rootAnimator.visible = false;
                 break
             case "mycroft.speech.recognition.unknown":

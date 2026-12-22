@@ -92,9 +92,9 @@ enum class GUIBusMessageType {
     SPEAK,                          // "speak" (TTS output started)
 
     // ==================== SPEECH RECOGNITION STATE ====================
-    RECOGNIZER_WAKEWORD,       // "recognizer_loop:wakeword"
-    RECOGNIZER_RECORD_BEGIN,   // "recognizer_loop:record_begin"
-    RECOGNIZER_RECORD_END,     // "recognizer_loop:record_end"
+    RECOGNIZER_WAKEWORD,       // "recognizer_loop:wakeword" or "ovos.listener.wakeword"
+    RECOGNIZER_RECORD_BEGIN,   // "recognizer_loop:record_begin" or "ovos.listener.record.started"
+    RECOGNIZER_RECORD_END,     // "recognizer_loop:record_end" or "ovos.listener.record.ended"
     SPEECH_RECOGNITION_UNKNOWN, // "recognizer_loop:recognition_unknown"
     RECOGNIZER_SLEEP,          // "recognizer_loop:sleep"
     RECOGNIZER_WAKE_UP,        // "recognizer_loop:wake_up"
@@ -236,11 +236,11 @@ inline GUIBusMessageType fromString(const QString &typeStr) {
         return GUIBusMessageType::RECOGNIZER_AUDIO_OUTPUT_END;
     if (typeStr == QLatin1String("speak"))
         return GUIBusMessageType::SPEAK;
-    if (typeStr == QLatin1String("recognizer_loop:wakeword"))
+    if (typeStr == QLatin1String("recognizer_loop:wakeword") || typeStr == QLatin1String("ovos.listener.wakeword"))
         return GUIBusMessageType::RECOGNIZER_WAKEWORD;
-    if (typeStr == QLatin1String("recognizer_loop:record_begin"))
+    if (typeStr == QLatin1String("recognizer_loop:record_begin") || typeStr == QLatin1String("ovos.listener.record.started"))
         return GUIBusMessageType::RECOGNIZER_RECORD_BEGIN;
-    if (typeStr == QLatin1String("recognizer_loop:record_end"))
+    if (typeStr == QLatin1String("recognizer_loop:record_end") || typeStr == QLatin1String("ovos.listener.record.ended"))
         return GUIBusMessageType::RECOGNIZER_RECORD_END;
     if (typeStr == QLatin1String("recognizer_loop:recognition_unknown"))
         return GUIBusMessageType::SPEECH_RECOGNITION_UNKNOWN;
